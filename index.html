@@ -1,8 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petals in Wire | Flowers That Never Fade</title>
+
+<style>
+:root {
+  --cream: #F9F3EF;
+  --blush: #E8D5D0;
+  --rose: #9C7475;
+  --cocoa: #654B4C;
+  --white: #FFFFFF;
+  --muted: #8B7471;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--cocoa);
+  font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+  width: 100%;
+  padding: 19px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #eaded9;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: var(--cocoa);
+}
+
+nav a {
+  color: var(--rose);
+  text-decoration: none;
+  font-size: 13px;
+  margin-left: 17px;
+}
+
+/* WELCOME SECTION */
+
+.hero {
+  min-height: 78vh;
+  background: var(--blush);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "✿";
+  position: absolute;
+  color: rgba(255,255,255,0.4);
+  font-size: 100px;
+  animation: float 5s ease-in-out infinite;
+}
+
+.hero::before {
+  top: 12%;
+  left: 8%;
+}
+
+.hero::after {
+  bottom: 12%;
+  right: 8%;
+  animation-delay: 2s;
+}
+
+.hero-content {
+  animation: fadeUp 1.2s ease both;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-small {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--rose);
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 7vw, 62px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 30px;
+  background: var(--rose);
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: var(--cocoa);
+  transform: translateY(-3px);
+}
+
+/* PRODUCT COLLECTION */
+
+.products {
+  padding: 80px 6%;
+  background: var(--cream);
+  text-align: center;
+}
+
+.section-heading {
+  margin-bottom: 42px;
+}
+
+.subheading {
+  color: var(--rose);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.section-heading p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.product-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px 17px;
+}
+
+.product-card {
+  background: var(--white);
+  padding: 11px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(101,75,76,0.05);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  animation: fadeUp 0.8s ease both;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(101,75,76,0.12);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.025);
+}
+
+.product-card h3 {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: normal;
+  margin: 15px 0 8px;
+}
+
+.price {
+  color: var(--rose);
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+
+.add-btn {
+  width: 100%;
+  border: 1px solid var(--rose);
+  background: var(--rose);
+  color: white;
+  padding: 11px 8px;
+  border-radius: 25px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: var(--cocoa);
+  border-color: var(--cocoa);
+}
+
+.add-btn.added {
+  background: #758875;
+  border-color: #758875;
+}
+
+/* SHOPPING BAG */
+
+.cart-section {
+  background: var(--blush);
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.cart-section h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: normal;
+  margin-bottom: 28px;
+}
+
+.cart-box {
+  max-width: 620px;
+  margin: auto;
+  padding: 25px;
+  background: white;
+  border-radius: 13px;
+  text-align: left;
+  box-shadow: 0 5px 20px rgba(101,75,76,0.05);
+}
+
+.empty-cart {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px 0;
+  font-family: Georgia, serif;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee4e0;
+  font-size: 14px;
+}
+
+.item-name {
+  flex: 1;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.quantity-controls button {
+  width: 27px;
+  height: 27px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--cocoa);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.remove-btn {
+  border: none;
+  background: transparent;
+  color: #a16d6d;
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.cart-total {
+  text-align: right;
+  margin-top: 22px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--rose);
+}
+
+.order-heading {
+  text-align: center;
+  font-family: Georgia, serif;
+  margin: 28px 0 15px;
+  font-size: 17px;
+}
+
+.order-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 28px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.whatsapp {
+  background: #66866D;
+}
+
+.instagram {
+  background: var(--rose);
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--cream);
+  text-align: center;
+  padding: 38px 15px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+footer strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: var(--cocoa);
+}
+
+footer a {
+  color: var(--rose);
+  text-decoration: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(10deg);
+  }
+}
+
+/* DESKTOP */
+
+@media (min-width: 700px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .product-card {
+    padding: 14px;
+  }
+
+  .product-card h3 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="logo">PETALS IN WIRE</div>
+  <div>
+    <a href="#shop">Shop</a>
+    <a href="#cart">Bag (<span id="bag-count">0</span>)</a>
+  </div>
+</nav>
+
+<!-- WELCOME -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-small">HANDMADE WITH LOVE ♡</div>
+
+    <h1>Welcome to our page!</h1>
+
+    <p>
+      Flowers that never fade 🌷<br>
+      Little blooms, made to make you smile.
+    </p>
+
+    <a href="#shop" class="primary-btn">
+      Explore Our Collection ♡
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
 <section class="products" id="shop">
+
   <div class="section-heading">
-    <p class="subheading">HANDMADE WITH LOVE ♡</p>
+    <div class="subheading">A LITTLE LOVE IN EVERY BLOOM</div>
     <h2>Our Flower Collection</h2>
-    <p>Little blooms, made to make you smile.</p>
+    <p>Handcrafted flowers, made just for you.</p>
   </div>
 
   <div class="product-grid">
@@ -11,127 +477,267 @@
       <img src="allmixboquet.jpeg" alt="All Mix Bouquet">
       <h3>All Mix Bouquet</h3>
       <p class="price">₹699</p>
+      <button class="add-btn" onclick="addToBag('All Mix Bouquet',699,this)">Add to Bag ♡</button>
     </div>
 
     <div class="product-card">
       <img src="cute keychains.jpeg" alt="Cute Keychains">
       <h3>Cute Keychains</h3>
       <p class="price">From ₹69</p>
+      <button class="add-btn" onclick="addToBag('Cute Keychains',69,this)">Add to Bag ♡</button>
     </div>
 
     <div class="product-card">
       <img src="elgeantboquet.jpeg" alt="Elegant Bouquet">
       <h3>Elegant Bouquet</h3>
       <p class="price">₹799</p>
+      <button class="add-btn" onclick="addToBag('Elegant Bouquet',799,this)">Add to Bag ♡</button>
     </div>
 
     <div class="product-card">
       <img src="flower basket.jpeg" alt="Flower Basket">
       <h3>Flower Basket</h3>
       <p class="price">₹899</p>
+      <button class="add-btn" onclick="addToBag('Flower Basket',899,this)">Add to Bag ♡</button>
     </div>
 
     <div class="product-card">
       <img src="premiumboquet.jpeg" alt="Premium Bouquet">
       <h3>Premium Bouquet</h3>
       <p class="price">₹2,000</p>
+      <button class="add-btn" onclick="addToBag('Premium Bouquet',2000,this)">Add to Bag ♡</button>
     </div>
 
     <div class="product-card">
       <img src="singlelilly.jpeg" alt="Single Lily">
       <h3>Single Lily</h3>
       <p class="price">₹79</p>
+      <button class="add-btn" onclick="addToBag('Single Lily',79,this)">Add to Bag ♡</button>
     </div>
 
     <div class="product-card">
       <img src="singletulip.jpeg" alt="Single Tulip">
       <h3>Single Tulip</h3>
       <p class="price">₹69</p>
+      <button class="add-btn" onclick="addToBag('Single Tulip',69,this)">Add to Bag ♡</button>
     </div>
 
     <div class="product-card">
       <img src="tulipboquet.jpeg" alt="Tulip Bouquet">
       <h3>Tulip Bouquet</h3>
       <p class="price">₹499</p>
+      <button class="add-btn" onclick="addToBag('Tulip Bouquet',499,this)">Add to Bag ♡</button>
     </div>
 
   </div>
 </section>
 
-<style>
-.products {
-  padding: 55px 18px;
-  background: #fffaf8;
-  text-align: center;
-}
+<!-- SHOPPING BAG -->
 
-.section-heading {
-  margin-bottom: 35px;
-}
+<section class="cart-section" id="cart">
 
-.subheading {
-  color: #bd8992;
-  letter-spacing: 3px;
-  font-size: 11px;
-}
+  <h2>Your Shopping Bag ♡</h2>
 
-.section-heading h2 {
-  color: #60464c;
-  font-family: Georgia, serif;
-  font-size: 29px;
-  margin: 12px 0;
-}
+  <div class="cart-box">
 
-.section-heading > p:last-child {
-  color: #987e80;
-  font-size: 14px;
-}
+    <div id="cart-items">
+      <p class="empty-cart">
+        Your bag is waiting for some flowers 🌷
+      </p>
+    </div>
 
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 14px;
-  max-width: 1000px;
-  margin: auto;
-}
+    <div class="cart-total" id="cart-total">
+      Total: ₹0
+    </div>
 
-.product-card {
-  background: #ffffff;
-  padding: 10px;
-  border-radius: 13px;
-  overflow: hidden;
-}
+    <p class="order-heading">Ready to place your order? ♡</p>
 
-.product-card img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 9px;
-  display: block;
-}
+    <button class="order-btn whatsapp" onclick="orderWhatsApp()">
+      Order via WhatsApp
+    </button>
 
-.product-card h3 {
-  color: #60464c;
-  font-size: 14px;
-  font-weight: 500;
-  margin: 13px 0 7px;
-}
+    <button class="order-btn instagram" onclick="orderInstagram()">
+      Order via Instagram DM
+    </button>
 
-.product-card .price {
-  color: #ad737e;
-  font-size: 15px;
-  font-weight: 600;
-  margin: 0 0 8px;
-}
+  </div>
+</section>
 
-@media (min-width: 700px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+<!-- FOOTER -->
+
+<footer>
+  <strong>PETALS IN WIRE</strong>
+  Flowers that never fade 🌷
+  <p>Handmade with love ♡</p>
+  <p>
+    Instagram:
+    <a href="https://www.instagram.com/petalsinwire_/" target="_blank">
+      @petalsinwire_
+    </a>
+  </p>
+  <p>© 2026 Petals in Wire</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let shoppingBag = [];
+
+function addToBag(name, price, button) {
+
+  let existing = shoppingBag.find(item => item.name === name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    shoppingBag.push({
+      name: name,
+      price: price,
+      quantity: 1
+    });
   }
 
-  .product-card h3 {
-    font-size: 16px;
+  updateBag();
+
+  button.textContent = "Added ✓";
+  button.classList.add("added");
+
+  setTimeout(() => {
+    button.textContent = "Add to Bag ♡";
+    button.classList.remove("added");
+  }, 1000);
+}
+
+function changeQuantity(index, amount) {
+
+  shoppingBag[index].quantity += amount;
+
+  if (shoppingBag[index].quantity <= 0) {
+    shoppingBag.splice(index, 1);
+  }
+
+  updateBag();
+}
+
+function removeItem(index) {
+  shoppingBag.splice(index, 1);
+  updateBag();
+}
+
+function updateBag() {
+
+  const cartItems = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  const bagCount = document.getElementById("bag-count");
+
+  let total = 0;
+  let count = 0;
+
+  if (shoppingBag.length === 0) {
+    cartItems.innerHTML =
+      '<p class="empty-cart">Your bag is waiting for some flowers 🌷</p>';
+  } else {
+
+    cartItems.innerHTML = "";
+
+    shoppingBag.forEach((item, index) => {
+
+      total += item.price * item.quantity;
+      count += item.quantity;
+
+      cartItems.innerHTML += `
+        <div class="cart-item">
+
+          <span class="item-name">
+            ${item.name}<br>
+            <small>₹${item.price} each</small>
+          </span>
+
+          <div class="quantity-controls">
+            <button onclick="changeQuantity(${index},-1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${index},1)">+</button>
+          </div>
+
+          <button class="remove-btn"
+            onclick="removeItem(${index})">Remove</button>
+
+        </div>
+      `;
+    });
+  }
+
+  cartTotal.textContent = "Total: ₹" + total.toLocaleString("en-IN");
+  bagCount.textContent = count;
+}
+
+function getOrderMessage() {
+
+  if (shoppingBag.length === 0) {
+    return null;
+  }
+
+  let message = "Hello Petals in Wire! 🌷\n\nI'd like to place an order:\n\n";
+
+  let total = 0;
+
+  shoppingBag.forEach(item => {
+    message += item.name + " x " + item.quantity +
+      " = ₹" + (item.price * item.quantity) + "\n";
+
+    total += item.price * item.quantity;
+  });
+
+  message += "\nTotal: ₹" + total.toLocaleString("en-IN");
+  message += "\n\nPlease let me know the delivery details. Thank you! ♡";
+
+  return message;
+}
+
+function orderWhatsApp() {
+
+  const message = getOrderMessage();
+
+  if (!message) {
+    alert("Your shopping bag is empty! Add some flowers first 🌷");
+    return;
+  }
+
+  const url = "https://wa.me/919642144699?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+function orderInstagram() {
+
+  const message = getOrderMessage();
+
+  if (!message) {
+    alert("Your shopping bag is empty! Add some flowers first 🌷");
+    return;
+  }
+
+  const instagramURL = "https://ig.me/m/petalsinwire_";
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(message)
+      .then(() => {
+        alert("Your order details are copied! Paste them in our Instagram DM ♡");
+        window.open(instagramURL, "_blank");
+      })
+      .catch(() => {
+        window.prompt("Copy your order details and paste them in Instagram DM:", message);
+        window.open(instagramURL, "_blank");
+      });
+  } else {
+    window.prompt("Copy your order details and paste them in Instagram DM:", message);
+    window.open(instagramURL, "_blank");
   }
 }
-</style>
+
+</script>
+
+</body>
+</html>
